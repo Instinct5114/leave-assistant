@@ -14,10 +14,10 @@
 | Agent 核心机理（规划/状态/记忆/执行控制） | 意图路由 + query 改写 + 长期记忆 + 置信度拒答 + 引用校验 + 双路径降级 | `app/agent.py`、`app/rag/engine.py`、`app/policy_store.py` |
 | Prompt / 结构化输出 | 意图 JSON、字段解析 JSON、grounded 制度回答（强制 `[Pxx]`） | `agent.py` 提示词常量 |
 | 评估体系 Evals / 效果量化 | 30 条评测集、6 项指标、`--strict`/`--compare`、CI 门禁 | `leave-agent/tests/eval_set.json`、`docs/EVAL_REPORT.md` |
-| RAG / 检索 | 切片 + TF-IDF 向量检索 + 字段加权 + 引用溯源 + 长期记忆 | `docs/RAG_POLICY_QA.md` |
+| RAG / 检索 | 2 份制度文档 51 切片 + bge 语义向量（512 维 ONNX）+ SQLite 持久化向量库 + 词面锚定重排 + 双阈值拒答 + 引用溯源 + 长期记忆 | `docs/RAG_POLICY_QA.md` |
 | 可靠性工程 | 超时/错误码/事务/行锁/幂等/降级 | `leave-service/app/services/`、`leave-agent/app/client.py` |
 | 可观测性 / 执行轨迹 | traceId + JSON Lines 结构化日志 + `X-Trace-Id` 响应头 | `leave-agent/app/observability.py` |
-| 测试 / CI-CD / 文档 | 后端 26 单测 + RAG 13 单测 + 三 Job CI | `leave-service/tests/`、`leave-agent/tests/`、`.github/workflows/ci.yml` |
+| 测试 / CI-CD / 文档 | 后端 26 单测 + RAG 30 单测 + 三 Job CI | `leave-service/tests/`、`leave-agent/tests/`、`.github/workflows/ci.yml` |
 | 可复用资产 | 制度知识库、评测集、CI 模板均可直接复用 | `leave-agent/knowledge/`、`leave-agent/tests/` |
 | 容器化部署 | mysql / leave-service / leave-agent / leave-web 四服务 compose | `docker-compose.yml` 及各服务 Dockerfile |
 
@@ -26,7 +26,7 @@
 | 项目 | 结果 |
 | --- | --- |
 | 后端单元测试 | 26 passed, 1 skipped（并发测试需真实 MySQL，按设计跳过） |
-| RAG 单元测试 | 13 passed |
+| RAG 单元测试 | 30 passed |
 | Agent Evals | 规则路径适用 27 条全部通过；意图准确率 / 工具命中率 / 工具纪律 / 数字可信率 / 防注入 / RAG 引用命中率 **均 100%** |
 | 前端构建 | `vue-tsc --noEmit && vite build` 通过 |
 | 可观测性链路 | 30/30 用例具备 `chat_start` 与 `chat_end` |

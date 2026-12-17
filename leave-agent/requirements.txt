@@ -5,8 +5,11 @@ langchain-openai
 httpx
 pydantic
 python-dotenv
-# RAG 制度问答：本地 TF-IDF 向量检索 + 中文分词（无需外部 embedding 服务）
-scikit-learn>=1.3
+# RAG 制度问答：中文语义向量（bge-small-zh，ONNX Runtime 推理，无需 torch）
+fastembed>=0.4
+numpy>=1.24
+# 中文分词与离线降级向量后端（无网络/无模型时自动降级为 TF-IDF 词法向量）
 jieba>=0.42
+scikit-learn>=1.3
 # 评测与测试
 pytest>=7.0

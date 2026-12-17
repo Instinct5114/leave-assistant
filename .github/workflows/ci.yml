@@ -72,11 +72,18 @@ jobs:
     env:
       PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
       AGENT_TRACE_OFF: "1"
+      RAG_EMBEDDING_BACKEND: bge
+      HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: 缓存中文语义向量模型
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/fastembed
+          key: fastembed-bge-small-zh-v15-${{ runner.os }}
       - name: 安装 Agent 依赖
         run: pip install -r leave-agent/requirements.txt
       - name: RAG 单元测试

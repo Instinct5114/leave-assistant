@@ -14,11 +14,11 @@
 | 业务问题 | 系统的解法 | 可验证的价值 |
 | --- | --- | --- |
 | HR 请假口径分散，网页与聊天各算一套，容易算出不同天数 | 所有天数、余额、跨年、重叠规则收敛到 `leave-service` 的 `WorkdayService.calc()` 与公共组件，前端与 Agent 都只消费后端预览结果 | 10 线程并发竞争 2 天年假，稳定 2 成功 / 8 拒绝，余额不为负 |
-| 员工反复问「年假怎么折算」「能不能跨年」，HR 重复答疑 | 新增 RAG 制度问答，回答必须引用 `[Pxx]` 条款，低置信度拒答 | 制度知识库 10 个条款，Evals 引用命中率 100% |
+| 员工反复问「年假怎么折算」「能不能跨年」，HR 重复答疑 | 新增 RAG 制度问答，回答必须引用 `[Pxx]` 条款，低置信度拒答 | 2 份制度文档共 51 条切片、语义向量库检索，Evals 引用命中率 100% |
 | AI 助手可能算错天数、越权提交、泄露规则 | 卡片数字来自 preview 工具、Agent 无提交工具、token 逐请求注入、防提示注入断言进 Evals | 27 条规则路径评测全绿，数字可信率 100% |
 | AI 效果说不清、改完不知道有没有变坏 | 建立 Evals 评估集 + traceId 执行轨迹 + CI 硬门禁 | 每次改动 `--compare` 对比指标下降，CI 自动拦截回归 |
 
-**适用规模与演进**：当前为 8 名种子员工、20 条节假日数据的单实例部署，适合中小团队开箱验收。规模扩大后的演进点见 `docs/DESIGN.md`：聚合 SQL 替代 N+1、数据库约束/Redis 锁替代进程内锁、向量库 + 重排替代 TF-IDF 检索。
+**适用规模与演进**：当前为 8 名种子员工、20 条节假日数据的单实例部署，适合中小团队开箱验收。规模扩大后的演进点见 `docs/DESIGN.md`：聚合 SQL 替代 N+1、数据库约束/Redis 锁替代进程内锁、ANN 索引（FAISS/Qdrant）+ 重排模型替代暴力余弦。
 
 ## 1. 目录
 
@@ -31,7 +31,7 @@ leave-assistant/
 ├── .github/workflows/     CI：后端测试 / 前端构建 / Agent Evals 硬门禁
 ├── leave-service/         Python/FastAPI 后端 :8080
 ├── leave-agent/           智能体 :8000（含 RAG 制度问答、Evals、traceId）
-│   ├── knowledge/        制度知识库（10 个 [Pxx] 条款）
+│   ├── knowledge/handbook/  制度知识库（2 份文档 / 51 条 [Pxx][Qxx] 条款）
 │   ├── tests/            eval_set.json / eval_runner.py / test_rag.py
 │   └── docs/EVAL_REPORT.md
 └── leave-web/             前端 :5173
@@ -93,13 +93,13 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
 接口文档：`http://localhost:8000/docs`  
-环境变量：`OPENAI_BASE_URL`、`OPENAI_API_KEY`、`OPENAI_MODEL`、`LEAVE_SERVICE_BASE`、`LEAVE_TODAY`、`RAG_ENABLED`（见 `.env.example`）。DeepSeek 默认地址为 `https://api.deepseek.com/v1`，默认模型为 `deepseek-chat`；真实 Key 只放用户环境变量或本地 `.env`，不要写入代码。
+环境变量：`OPENAI_BASE_URL`、`OPENAI_API_KEY`、`OPENAI_MODEL`、`LEAVE_SERVICE_BASE`、`LEAVE_TODAY`、`RAG_ENABLED`、`RAG_EMBEDDING_BACKEND` 等（见 `.env.example`）。DeepSeek 默认地址为 `https://api.deepseek.com/v1`，默认模型为 `deepseek-chat`；真实 Key 只放用户环境变量或本地 `.env`，不要写入代码。
 
 五个工具：`get_current_time`（相对日期唯一来源）、`get_balance`、`preview_leave`、`list_pending_approvals`、`search_leave_policy`（RAG 制度检索）。
 智能体没有提交工具，只能生成预览卡片；用户确认时才以 `draftId` 作幂等键提交。
 若配置了有效的 `OPENAI_API_KEY`，模型作为决策层解析用户意图；未配置、余额不足或解析失败时自动回退到规则解析。所有天数与余额仍来自工具，不由模型编造。
 
-**RAG 制度问答**：`POST /api/agent/policy/ask` 走「文档切片 → jieba 分词 + TF-IDF 向量检索 → 标题/常见问法加权 → 置信度拒答 → 引用式生成」完整链路；会话长期记忆、查询审计与人工反馈落 SQLite，`traceId` 贯穿全链路。详见 `docs/RAG_POLICY_QA.md`。
+**RAG 制度问答**：`POST /api/agent/policy/ask` 走「2 份制度文档 → 51 条结构化切片 → bge-small-zh 语义向量（512 维，ONNX）→ SQLite 持久化向量库 → 余弦召回 + IDF 词面锚定重排 → 双阈值/澄清/拒答 → 引用式生成」完整链路；知识库指纹变化时自动重建索引。会话长期记忆、查询审计与人工反馈另落 SQLite，`traceId` 贯穿全链路。详见 `docs/RAG_POLICY_QA.md`。
 
 ### 4. 前端 leave-web（:5173）
 
@@ -157,6 +157,11 @@ docker compose down              # 停止（保留 agent 数据卷）
 | `LEAVE_SERVICE_BASE` | `http://localhost:8080` | 智能体调用后端地址 |
 | `LEAVE_TODAY` | 空 | 固定“今天”，用于确定性验收 |
 | `RAG_ENABLED` | `1` | 制度问答开关，设为 `0` 可关闭做回退演练 |
+| `RAG_EMBEDDING_BACKEND` | `bge` | 向量化后端：`bge` 语义 / `tfidf` 词法降级 / `auto` 自动 |
+| `RAG_EMBEDDING_MODEL` | `BAAI/bge-small-zh-v1.5` | 中文语义向量模型 |
+| `RAG_MODEL_CACHE_DIR` | 空 | 模型缓存目录，镜像内预置 `/app/models` |
+| `RAG_VECTOR_DB` | `leave-agent/data/vector_store.db` | 语义向量库落盘路径（SQLite） |
+| `RAG_TOP_K` / `RAG_CANDIDATE_K` | `3` / `10` | 返回条数 / 候选池大小 |
 | `AGENT_DB_PATH` | `leave-agent/data/agent_state.db` | 长期记忆与审计日志的 SQLite 库路径 |
 | `AGENT_LOG_DIR` | `leave-agent/logs` | traceId 结构化日志目录 |
 | `AGENT_TRACE_OFF` | 空 | 设为 `1` 关闭链路日志（CI 用） |
@@ -182,7 +187,7 @@ python -m pytest tests/test_workday_calculator.py tests/test_preview_service.py 
 # RUN_DB_TESTS=1 DB_HOST=... DB_PASSWORD=... python -m pytest tests/test_concurrency.py -q
 cd ../leave-web && npm run build       # vue-tsc + vite build
 cd ../leave-agent && python -m compileall app
-cd ../leave-agent && pytest tests/test_rag.py -q          # RAG 单测 13 项
+cd ../leave-agent && pytest tests/test_rag.py -q          # RAG 单测 30 项
 cd ../leave-agent && python tests/eval_runner.py --strict # Evals 硬门禁（27 条）
 cd ../leave-agent && python tests/eval_runner.py --compare # 与上次指标对比，检测回归
 bash scripts/smoke.sh                  # 需三服务已启动

@@ -55,6 +55,11 @@ services:
       LEAVE_SERVICE_BASE: http://leave-service:8080
       TZ: Asia/Shanghai
       RAG_ENABLED: "1"
+      # 语义向量库：模型已在镜像内预下载，向量索引落 agent-data 卷
+      RAG_EMBEDDING_BACKEND: ${RAG_EMBEDDING_BACKEND:-bge}
+      RAG_EMBEDDING_MODEL: ${RAG_EMBEDDING_MODEL:-BAAI/bge-small-zh-v1.5}
+      RAG_MODEL_CACHE_DIR: /app/models
+      RAG_VECTOR_DB: /app/data/vector_store.db
       # 以下三项从宿主机环境透传；未配置时智能体自动走规则路径与抽取式兜底
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.deepseek.com/v1}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
