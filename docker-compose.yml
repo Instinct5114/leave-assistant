@@ -1,0 +1,80 @@
+# 一键启动：mysql + 后端 + 智能体 + 前端
+# 用法：docker compose up -d --build
+# 前端入口：http://localhost:5173  后端文档：http://localhost:8080/docs  智能体文档：http://localhost:8000/docs
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: leave-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: leave_service
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      # 首次启动自动执行建表 + 种子数据
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    command: --default-time-zone=+08:00
+
+  leave-service:
+    build: ./leave-service
+    container_name: leave-service
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: leave_service
+      TZ: Asia/Shanghai
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  leave-agent:
+    build: ./leave-agent
+    container_name: leave-agent
+    depends_on:
+      leave-service:
+        condition: service_healthy
+    environment:
+      LEAVE_SERVICE_BASE: http://leave-service:8080
+      TZ: Asia/Shanghai
+      RAG_ENABLED: "1"
+      # 以下三项从宿主机环境透传；未配置时智能体自动走规则路径与抽取式兜底
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.deepseek.com/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-deepseek-chat}
+    ports:
+      - "8000:8000"
+    volumes:
+      # 长期记忆（SQLite）与链路日志持久化，容器重建不丢
+      - agent-data:/app/data
+      - agent-logs:/app/logs
+
+  leave-web:
+    build: ./leave-web
+    container_name: leave-web
+    depends_on:
+      - leave-service
+      - leave-agent
+    ports:
+      - "5173:80"
+
+volumes:
+  agent-data:
+  agent-logs:

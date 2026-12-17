@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # ---------- 后端：单元测试 + 真实 MySQL 并发测试 ----------
+  backend:
+    name: 后端 FastAPI 测试
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: leave_service
+          TZ: Asia/Shanghai
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -uroot -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: leave_service
+      RUN_DB_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装后端依赖
+        run: pip install -r leave-service/requirements.txt
+      - name: 初始化数据库（建表 + 种子数据）
+        run: mysql -h 127.0.0.1 -uroot -proot leave_service < sql/leave_service_init.sql
+      - name: 运行 pytest
+        working-directory: leave-service
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+        run: pytest tests/ -q
+
+  # ---------- 前端：类型检查 + 生产构建 ----------
+  frontend:
+    name: 前端 Vue3 构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: leave-web/package-lock.json
+      - name: 安装依赖
+        working-directory: leave-web
+        run: npm ci
+      - name: 类型检查与构建
+        working-directory: leave-web
+        run: npm run build
+
+  # ---------- Agent：RAG 单测 + Evals 硬门禁 ----------
+  agent-evals:
+    name: Agent RAG 单测与 Evals
+    runs-on: ubuntu-latest
+    env:
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+      AGENT_TRACE_OFF: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装 Agent 依赖
+        run: pip install -r leave-agent/requirements.txt
+      - name: RAG 单元测试
+        working-directory: leave-agent
+        run: pytest tests/test_rag.py -q
+      - name: Evals 硬门禁（意图/防注入必须 100%）
+        working-directory: leave-agent
+        run: python tests/eval_runner.py --strict
+      - name: 上传评测报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: |
+            leave-agent/docs/EVAL_REPORT.md
+            leave-agent/tests/eval_results.json
