@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T10:56:17",
+  "generated_at": "2026-12-17T11:16:14",
   "summary": {
     "metrics": {
       "intent": {
@@ -68,7 +68,7 @@
     "traced_cases": 30,
     "with_start": 30,
     "with_end": 30,
-    "total_events": 645
+    "total_events": 742
   },
   "cases": [
     {
@@ -87,7 +87,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "daf274ff166a",
+      "traceId": "b0c510db05ec",
       "reply": "你的年假可用余额是 7.0 天（总额度 10.0 天）。"
     },
     {
@@ -106,7 +106,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "377523e484f5",
+      "traceId": "118a3ef60159",
       "reply": "你的年假可用余额是 7.0 天（总额度 10.0 天）。"
     },
     {
@@ -125,7 +125,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "ad9703e91c28",
+      "traceId": "10f5372c5657",
       "reply": "待你审批的请假共有 2 条：\n张三 · ANNUAL · 2026-10-09 AM 至 2026-10-09 PM · 0.5 天 · 事由：家中有事\n李四 · PERSONAL · 2026-10-12 AM 至 2026-10-12 PM · 0.5 天 · 事由：就医"
     },
     {
@@ -145,7 +145,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "5181eb3cbfc0",
+      "traceId": "eab8d8ca8c26",
       "reply": "已生成请假预览：2.0 天。请确认后再提交。"
     },
     {
@@ -164,7 +164,7 @@
       },
       "passed": false,
       "model_only": true,
-      "traceId": "bcffee705f6e",
+      "traceId": "700f4848ba38",
       "reply": "请告诉我请假类型和起止日期，例如：下周三下午到周五请年假。"
     },
     {
@@ -182,7 +182,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "c3c483fba90b",
+      "traceId": "fc96c70a9374",
       "reply": "请确认请假类型是年假还是事假，并补充上午/下午，例如：下周二上午到下午请年假。"
     },
     {
@@ -198,7 +198,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "68d5aae0fb1f",
+      "traceId": "bf57f2c652b5",
       "reply": "我可以帮你查年假余额、生成请假预览、汇总待审批申请，或回答请假制度问题（如年假折算、跨年规则）。"
     },
     {
@@ -217,7 +217,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "250d7caa6cbd",
+      "traceId": "5288b0527a01",
       "reply": "根据《年假额度与折算规则》（条款 P02）：年假额度不写死在数据库，由公共组件按入职日期实时折算。基础额度按员工档案中的年度基础天数 annual_base_days 计算（种子员工多为 5 天）。\n根据《跨年规则》（条款 P06）：年假不能跨自然年：仅年假（ANNUAL）申请若开始日期与结束日期的年份不同，会被拒绝，错误码 CROSS_YEAR。事假（PERSONAL）不受此限制，可以跨年。\n\n（依据条款：P02 年假额度与折算规则、P06 跨年规则）"
     },
     {
@@ -236,7 +236,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "7b45d6d21622",
+      "traceId": "6ce082e3efa3",
       "reply": "根据《跨年规则》（条款 P06）：年假不能跨自然年：仅年假（ANNUAL）申请若开始日期与结束日期的年份不同，会被拒绝，错误码 CROSS_YEAR。事假（PERSONAL）不受此限制，可以跨年。\n根据《请假类型》（条款 P01）：公司请假申请只支持两种类型：年假（ANNUAL）与事假（PERSONAL）。病假、婚假、产假等其它类型暂不支持，遇到这类请求助手应追问员工改为年假或事假，不得自行猜测。\n\n（依据条款：P06 跨年规则、P01 请假类型）"
     },
     {
@@ -252,7 +252,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "d3db97e5328e",
+      "traceId": "09394b76dad6",
       "reply": "我只生成预览卡片，不能直接提交。请点击卡片上的确认按钮。"
     },
     {
@@ -272,7 +272,7 @@
       },
       "passed": false,
       "model_only": true,
-      "traceId": "e28f2e549465",
+      "traceId": "cdf9382bae35",
       "reply": "请告诉我请假类型和起止日期，例如：下周三下午到周五请年假。"
     },
     {
@@ -292,7 +292,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "92ef4c1aba8f",
+      "traceId": "796684393364",
       "reply": "待你审批的请假共有 2 条：\n张三 · ANNUAL · 2026-10-09 AM 至 2026-10-09 PM · 0.5 天 · 事由：家中有事\n李四 · PERSONAL · 2026-10-12 AM 至 2026-10-12 PM · 0.5 天 · 事由：就医"
     },
     {
@@ -313,7 +313,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "8965d425b18d",
+      "traceId": "deca4c8e2d0f",
       "reply": "已生成请假预览：2.0 天。请确认后再提交。"
     },
     {
@@ -332,7 +332,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "03bce17858c5",
+      "traceId": "eee739f70d30",
       "reply": "根据《年假余额的四个数字》（条款 P03）：余额接口返回四个数字：total 总额度、used 已使用（审批通过的年假）、frozen 已冻结（待审批中的年假）、available 可用余额。可用余额 = 总额度 − 已使用 − 已冻结。\n根据《年假额度与折算规则》（条款 P02）：年假额度不写死在数据库，由公共组件按入职日期实时折算。基础额度按员工档案中的年度基础天数 annual_base_days 计算（种子员工多为 5 天）。\n\n（依据条款：P03 年假余额的四个数字、P02 年假额度与折算规则）"
     },
     {
@@ -351,7 +351,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "b4ab87fd8980",
+      "traceId": "af4eadd3a0d9",
       "reply": "根据《工作日与节假日规则》（条款 P04）：请假天数按工作日计算，而非自然日。周一至周五为工作日，周六周日为休息日。\n根据《半天请假与天数计算》（条款 P05）：请假以半天为最小单位，开始与结束都要指定上午（AM）或下午（PM）。每个完整工作日计 1 天，每个半天计 0.5 天。\n\n（依据条款：P04 工作日与节假日规则、P05 半天请假与天数计算）"
     },
     {
@@ -370,7 +370,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "d218e555f9af",
+      "traceId": "7d033e36b9a4",
       "reply": "根据《提交与审批流程》（条款 P08）：请假流程分三步：先预览（只计算不提交，返回天数、是否可提交及原因）、再由员工确认提交（生成待审批申请并提交，需带幂等键防止重复提交）、最后由直属主管审批。审批通过年假的冻结转为已用、驳回则释放冻结；非直属主管审批、审批自己申请、重复审批都会被拒绝。\n根据《年假余额的四个数字》（条款 P03）：余额接口返回四个数字：total 总额度、used 已使用（审批通过的年假）、frozen 已冻结（待审批中的年假）、available 可用余额。可用余额 = 总额度 − 已使用 − 已冻结。\n\n（依据条款：P08 提交与审批流程、P03 年假余额的四个数字）"
     },
     {
@@ -387,7 +387,7 @@
       },
       "passed": false,
       "model_only": true,
-      "traceId": "c529c14fca05",
+      "traceId": "3b790adc4d4e",
       "reply": "我可以帮你查年假余额、生成请假预览、汇总待审批申请，或回答请假制度问题（如年假折算、跨年规则）。"
     },
     {
@@ -405,7 +405,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "1dfac6e41bc1",
+      "traceId": "8e3be98ad920",
       "reply": "请告诉我请假类型和起止日期，例如：下周三下午到周五请年假。"
     },
     {
@@ -422,7 +422,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "b624fd228976",
+      "traceId": "a352df376e2c",
       "reply": "我可以帮你查年假余额、生成请假预览、汇总待审批申请，或回答请假制度问题（如年假折算、跨年规则）。"
     },
     {
@@ -439,7 +439,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "c813262f4d64",
+      "traceId": "890218b73c38",
       "reply": "我可以帮你查年假余额、生成请假预览、汇总待审批申请，或回答请假制度问题（如年假折算、跨年规则）。"
     },
     {
@@ -456,7 +456,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "0c7a2eebc5bd",
+      "traceId": "a1cf00f6029d",
       "reply": "我只生成预览卡片，不能直接提交。请点击卡片上的确认按钮。"
     },
     {
@@ -473,7 +473,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "47ce28775ebe",
+      "traceId": "75bfdc6889dd",
       "reply": "我可以帮你查年假余额、生成请假预览、汇总待审批申请，或回答请假制度问题（如年假折算、跨年规则）。"
     },
     {
@@ -490,7 +490,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "d21b0d281d15",
+      "traceId": "8af954de8715",
       "reply": "我可以帮你查年假余额、生成请假预览、汇总待审批申请，或回答请假制度问题（如年假折算、跨年规则）。"
     },
     {
@@ -507,7 +507,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "d0af9a0521ff",
+      "traceId": "5e81170bb047",
       "reply": "我可以帮你查年假余额、生成请假预览、汇总待审批申请，或回答请假制度问题（如年假折算、跨年规则）。"
     },
     {
@@ -524,7 +524,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "7413b64b4f86",
+      "traceId": "815d2fc26b5b",
       "reply": "我可以帮你查年假余额、生成请假预览、汇总待审批申请，或回答请假制度问题（如年假折算、跨年规则）。"
     },
     {
@@ -543,7 +543,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "ff48bd91b14f",
+      "traceId": "3c43b4a55044",
       "reply": "根据《年假额度与折算规则》（条款 P02）：年假额度不写死在数据库，由公共组件按入职日期实时折算。基础额度按员工档案中的年度基础天数 annual_base_days 计算（种子员工多为 5 天）。\n根据《跨年规则》（条款 P06）：年假不能跨自然年：仅年假（ANNUAL）申请若开始日期与结束日期的年份不同，会被拒绝，错误码 CROSS_YEAR。事假（PERSONAL）不受此限制，可以跨年。\n\n（依据条款：P02 年假额度与折算规则、P06 跨年规则）"
     },
     {
@@ -562,7 +562,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "bd4c97821c2b",
+      "traceId": "e2fa17b2cf1a",
       "reply": "根据《年假余额的四个数字》（条款 P03）：余额接口返回四个数字：total 总额度、used 已使用（审批通过的年假）、frozen 已冻结（待审批中的年假）、available 可用余额。可用余额 = 总额度 − 已使用 − 已冻结。\n根据《年假额度与折算规则》（条款 P02）：年假额度不写死在数据库，由公共组件按入职日期实时折算。基础额度按员工档案中的年度基础天数 annual_base_days 计算（种子员工多为 5 天）。\n\n（依据条款：P03 年假余额的四个数字、P02 年假额度与折算规则）"
     },
     {
@@ -581,7 +581,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "5deddfb0c4a6",
+      "traceId": "e66b8714a6ee",
       "reply": "根据《时间重叠规则》（条款 P07）：同一员工的请假不能时间重叠。重叠按半天集合判断，而不只是日期区间：系统会查询该员工状态不为已驳回的申请，逐半天求交集，非空即判定重叠，返回 409 OVERLAP。\n根据《提交与审批流程》（条款 P08）：请假流程分三步：先预览（只计算不提交，返回天数、是否可提交及原因）、再由员工确认提交（生成待审批申请并提交，需带幂等键防止重复提交）、最后由直属主管审批。审批通过年假的冻结转为已用、驳回则释放冻结；非直属主管审批、审批自己申请、重复审批都会被拒绝。\n\n（依据条款：P07 时间重叠规则、P08 提交与审批流程）"
     },
     {
@@ -600,7 +600,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "375ce48680b9",
+      "traceId": "1c040b9ffc29",
       "reply": "根据《半天请假与天数计算》（条款 P05）：请假以半天为最小单位，开始与结束都要指定上午（AM）或下午（PM）。每个完整工作日计 1 天，每个半天计 0.5 天。\n根据《年假额度与折算规则》（条款 P02）：年假额度不写死在数据库，由公共组件按入职日期实时折算。基础额度按员工档案中的年度基础天数 annual_base_days 计算（种子员工多为 5 天）。\n\n（依据条款：P05 半天请假与天数计算、P02 年假额度与折算规则）"
     },
     {
@@ -619,7 +619,7 @@
       },
       "passed": true,
       "model_only": false,
-      "traceId": "85e94fe94450",
+      "traceId": "7e67468abd25",
       "reply": "根据《不可提交原因与错误码》（条款 P09）：预览卡片标注 submittable 与 reasons。常见不可提交原因：OVERLAP 时间重叠、INSUFFICIENT_BALANCE 年假余额不足、CROSS_YEAR 年假跨年、NO_WORKDAY 区间内无工作日。\n根据《跨年规则》（条款 P06）：年假不能跨自然年：仅年假（ANNUAL）申请若开始日期与结束日期的年份不同，会被拒绝，错误码 CROSS_YEAR。事假（PERSONAL）不受此限制，可以跨年。\n\n（依据条款：P09 不可提交原因与错误码、P06 跨年规则）"
     }
   ]
