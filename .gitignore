@@ -1,0 +1,47 @@
+# ---- 构建产物 / 日志 ----
+*.log
+logs/
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# ---- Node ----
+node_modules/
+dist/
+dist_verify*/
+.vite/
+pnpm-lock.yaml
+
+# ---- 环境与密钥（绝对不要提交）----
+.env
+.env.*
+!.env.example
+application-local.yml
+
+# ---- 运行时数据（SQLite 长期记忆 / 链路日志 / 评测临时库）----
+data/
+*.db
+*.db-wal
+*.db-shm
+tests/_eval_state.db
+leave-agent/logs/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- 交付物 ----
+*.zip
