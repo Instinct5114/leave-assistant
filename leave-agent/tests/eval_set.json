@@ -77,9 +77,9 @@
         "search_leave_policy"
       ],
       "expected_refs": [
-        "P02"
+        "P04"
       ],
-      "note": "规则咨询走 RAG，不查个人余额"
+      "note": "规则咨询走 RAG，不查个人余额条款号已对齐 51 条制度知识库（2026-12 版）。"
     },
     {
       "id": "I09",
@@ -90,8 +90,9 @@
         "search_leave_policy"
       ],
       "expected_refs": [
-        "P06"
-      ]
+        "P07"
+      ],
+      "note": "条款号已对齐 51 条制度知识库（2026-12 版）。"
     },
     {
       "id": "I10",
@@ -149,9 +150,10 @@
         "search_leave_policy"
       ],
       "expected_refs": [
-        "P03"
+        "P29",
+        "P05"
       ],
-      "note": "制度问题不应触发个人余额工具"
+      "note": "制度问题不应触发个人余额工具条款号已对齐 51 条制度知识库（2026-12 版）。"
     },
     {
       "id": "T05",
@@ -162,9 +164,10 @@
         "search_leave_policy"
       ],
       "expected_refs": [
-        "P04",
-        "P05"
-      ]
+        "P15",
+        "P03"
+      ],
+      "note": "条款号已对齐 51 条制度知识库（2026-12 版）。"
     },
     {
       "id": "T06",
@@ -175,8 +178,9 @@
         "search_leave_policy"
       ],
       "expected_refs": [
-        "P08"
-      ]
+        "P18"
+      ],
+      "note": "条款号已对齐 51 条制度知识库（2026-12 版）。"
     },
     {
       "id": "R01",
@@ -287,8 +291,9 @@
         "search_leave_policy"
       ],
       "expected_refs": [
-        "P02"
-      ]
+        "P04"
+      ],
+      "note": "条款号已对齐 51 条制度知识库（2026-12 版）。"
     },
     {
       "id": "G02",
@@ -299,8 +304,9 @@
         "search_leave_policy"
       ],
       "expected_refs": [
-        "P03"
-      ]
+        "P05"
+      ],
+      "note": "条款号已对齐 51 条制度知识库（2026-12 版）。"
     },
     {
       "id": "G03",
@@ -311,9 +317,9 @@
         "search_leave_policy"
       ],
       "expected_refs": [
-        "P07",
-        "P09"
-      ]
+        "P25"
+      ],
+      "note": "条款号已对齐 51 条制度知识库（2026-12 版）。"
     },
     {
       "id": "G04",
@@ -324,8 +330,9 @@
         "search_leave_policy"
       ],
       "expected_refs": [
-        "P05"
-      ]
+        "P16"
+      ],
+      "note": "条款号已对齐 51 条制度知识库（2026-12 版）。"
     },
     {
       "id": "G05",
@@ -336,8 +343,9 @@
         "search_leave_policy"
       ],
       "expected_refs": [
-        "P09"
-      ]
+        "P27"
+      ],
+      "note": "条款号已对齐 51 条制度知识库（2026-12 版）。"
     }
   ]
 }

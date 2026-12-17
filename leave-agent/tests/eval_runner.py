@@ -119,7 +119,7 @@ def check_number_grounding(reply: str) -> tuple[bool, list[str]]:
 
 
 def check_rag_citation(reply: str, expected_refs: list[str]) -> bool:
-    cited = set(re.findall(r"\b(P\d{2})\b", reply))
+    cited = set(re.findall(r"\b([PQ]\d{2})\b", reply))
     return bool(cited & set(expected_refs))
 
 

@@ -53,6 +53,8 @@ class PolicyAskRequest(BaseModel):
 
 class PolicyRef(BaseModel):
     chunkId: str
+    docId: str = ""
+    chapter: str = ""
     title: str
     score: float
     excerpt: str
@@ -61,9 +63,11 @@ class PolicyRef(BaseModel):
 class PolicyAskResponse(BaseModel):
     answer: str = Field(description="基于制度条款生成的回答")
     references: list[PolicyRef] = Field(default_factory=list, description="引用的制度条款")
-    confidence: float = Field(description="检索置信度；低于门槛时拒答")
+    confidence: float = Field(description="检索置信度（向量余弦）；低于门槛时拒答")
+    lexicalCoverage: float = Field(default=0.0, description="查询有效词在条款中的命中比例，灰区判定依据")
     grounded: bool = Field(description="是否由 LLM 基于条款生成（false 为抽取式兜底）")
     rejected: bool = Field(description="是否因 knowledge base 未覆盖而拒答")
+    clarify: bool = Field(default=False, description="是否因问题过于宽泛而先要求澄清")
     traceId: str
     rewrittenQuery: str = Field(description="结合历史改写后的检索问题")
 
@@ -131,8 +135,10 @@ def policy_ask(request: PolicyAskRequest, authorization: str = Header(default=""
         "answer": result["answer"],
         "references": result["references"],
         "confidence": result["confidence"],
+        "lexicalCoverage": result.get("lexicalCoverage", 0.0),
         "grounded": result["grounded"],
         "rejected": result["rejected"],
+        "clarify": result.get("clarify", False),
         "traceId": trace_id,
         "rewrittenQuery": result["rewritten"],
     }
