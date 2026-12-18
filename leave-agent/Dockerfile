@@ -10,14 +10,17 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # 构建期预下载中文语义向量模型到镜像内，容器启动无需联网。
-# 运行时若模型缺失且无网络，向量化后端会自动降级为 TF-IDF 词法向量。
-ENV RAG_MODEL_CACHE_DIR=/app/models \
+# HF_ENDPOINT 走国内镜像，解决国内直连 huggingface.co 被墙导致构建失败的问题。
+# 下载失败不中断构建（软失败）：运行时 auto 后端会再试一次，仍失败则降级为 TF-IDF 词法向量。
+ENV HF_ENDPOINT=https://hf-mirror.com \
+    RAG_MODEL_CACHE_DIR=/app/models \
     RAG_EMBEDDING_BACKEND=bge \
     RAG_EMBEDDING_MODEL=BAAI/bge-small-zh-v1.5
 RUN mkdir -p /app/models && python -c "\
 from fastembed import TextEmbedding; \
 m = TextEmbedding(model_name='BAAI/bge-small-zh-v1.5', cache_dir='/app/models'); \
-print('dim=', next(iter(m.passage_embed(['年假']))).shape)"
+print('dim=', next(iter(m.passage_embed(['年假']))).shape)" \
+    || echo "[WARN] 语义模型预下载失败（网络/镜像不可用）；构建继续，运行时将按 auto 策略降级为 TF-IDF"
 
 COPY app ./app
 COPY knowledge ./knowledge

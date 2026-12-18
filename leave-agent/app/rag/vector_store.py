@@ -73,7 +73,12 @@ class VectorStore:
             return {}
         finally:
             conn.close()
-        return {k: (v.decode("utf-8") if isinstance(v, bytes) else str(v)) for k, v in rows}
+        # embedder_state 是 tf-idf 词表的二进制 pickle，不是 UTF-8 文本；
+        # 它只在 load() 里按 bytes 读取，此处必须跳过，否则降级后端重启会 UnicodeDecodeError。
+        return {
+            k: (v.decode("utf-8") if isinstance(v, bytes) else str(v))
+            for k, v in rows if k != "embedder_state"
+        }
 
     # ---------- 构建索引 ----------
     def rebuild(self, kb: KnowledgeBase, backend: str, model_name: str,
@@ -146,7 +151,11 @@ class VectorStore:
         if not rows:
             raise RuntimeError("向量库为空")
 
-        meta = {k: (v.decode("utf-8") if isinstance(v, bytes) else str(v)) for k, v in meta_rows}
+        # 跳过二进制 embedder_state：它只在下面按 bytes 单独提取，不能 UTF-8 解码
+        meta = {
+            k: (v.decode("utf-8") if isinstance(v, bytes) else str(v))
+            for k, v in meta_rows if k != "embedder_state"
+        }
         raw_state = dict(meta_rows).get("embedder_state")
         state = bytes(raw_state) if isinstance(raw_state, (bytes, bytearray, memoryview)) else None
 
