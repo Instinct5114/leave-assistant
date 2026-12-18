@@ -18,11 +18,14 @@ services:
     volumes:
       # 首次启动自动执行建表 + 种子数据
       - ./sql:/docker-entrypoint-initdb.d:ro
+    # 必须等建表脚本(holiday 等)真正就绪才算 healthy，否则后端 startup 查表会 exit 3。
+    # 注意 mysqladmin ping 在初始化未完成时就可能返回成功，故改为实际查业务表。
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-uroot", "-proot"]
+      test: ["CMD-SHELL", "mysql -uroot -proot -N -e 'SELECT 1 FROM leave_service.holiday LIMIT 1' >/dev/null 2>&1 || exit 1"]
       interval: 5s
       timeout: 5s
-      retries: 20
+      retries: 30
+      start_period: 10s
     command: --default-time-zone=+08:00
 
   leave-service:
