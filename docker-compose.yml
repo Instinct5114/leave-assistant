@@ -10,8 +10,11 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: leave_service
       TZ: Asia/Shanghai
-    ports:
-      - "3306:3306"
+    # 数据库仅在 Docker 内部网络供 leave-service 访问（DB_HOST: mysql），无需映射到宿主机。
+    # 不暴露宿主 3306 可避免与本机已安装的 MySQL / 其他程序争夺端口导致 compose 启动失败。
+    # 如需在宿主机用数据库工具直连调试，可临时把 expose 换成 ports: ["3307:3306"] 再启动。
+    expose:
+      - "3306"
     volumes:
       # 首次启动自动执行建表 + 种子数据
       - ./sql:/docker-entrypoint-initdb.d:ro
